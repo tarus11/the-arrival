@@ -344,6 +344,12 @@
   /* ---------- writing pad ---------- */
   var pad = document.getElementById("writepad");
   var padWriter = null;
+  var padChar = null;
+  document.addEventListener("themechange", function () {
+    if (pad && pad.open && padChar) {
+      loadChar(padChar, pad.querySelector('.pad-tabs .ch[aria-pressed="true"]'));
+    }
+  });
 
   function openPad(word) {
     if (!pad || typeof pad.showModal !== "function") return;
@@ -373,9 +379,12 @@
       host.innerHTML = '<p class="fallback">Stroke data could not load. Check your connection and reload.</p>';
       return;
     }
+    var c = window.litWriterColors ? window.litWriterColors() : {};
+    padChar = ch;
     padWriter = HanziWriter.create("padWriter", ch, {
       width: 200, height: 200, padding: 5,
-      strokeColor: "#15201C", radicalColor: "#1E6B52", outlineColor: "#DDE2DC", drawingColor: "#1E6B52",
+      strokeColor: c.strokeColor || "#15201C", radicalColor: c.radicalColor || "#1E6B52",
+      outlineColor: c.outlineColor || "#DDE2DC", drawingColor: c.drawingColor || "#1E6B52",
       showOutline: true, strokeAnimationSpeed: 1, delayBetweenStrokes: 170,
       onLoadCharDataError: function () {
         host.innerHTML = '<p class="fallback">No stroke data available for ' + esc(ch) + ".</p>";

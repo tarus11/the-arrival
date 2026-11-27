@@ -68,6 +68,39 @@
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
+  /* ---------- light / dark theme ---------- */
+  /* The starting theme is set by a small script in <head>, before paint. */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  function labelTheme() {
+    if (!themeBtn) return;
+    var dark = root.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.title = dark ? "Light mode" : "Dark mode";
+  }
+  if (themeBtn) {
+    labelTheme();
+    themeBtn.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("lit.theme", JSON.stringify(next)); } catch (e) {}
+      labelTheme();
+      document.dispatchEvent(new CustomEvent("themechange"));
+    });
+  }
+
+  /* Stroke colours for Hanzi Writer, taken from the current palette. */
+  window.litWriterColors = function () {
+    var cs = getComputedStyle(root);
+    function v(name) { return cs.getPropertyValue(name).trim(); }
+    return {
+      strokeColor: v("--ink"),
+      radicalColor: v("--jade"),
+      outlineColor: v("--rule"),
+      drawingColor: v("--jade")
+    };
+  };
+
   /* ---------- character lab ---------- */
   var list = document.getElementById("charlist");
   var stageChar = document.getElementById("stageChar");
@@ -94,14 +127,15 @@
       fallback("Stroke data could not load. Check your connection and reload.");
       return;
     }
+    var c = window.litWriterColors();
     writer = HanziWriter.create("writer", ch, {
       width: 220,
       height: 220,
       padding: 5,
-      strokeColor: "#15201C",
-      radicalColor: "#1E6B52",
-      outlineColor: "#DDE2DC",
-      drawingColor: "#1E6B52",
+      strokeColor: c.strokeColor,
+      radicalColor: c.radicalColor,
+      outlineColor: c.outlineColor,
+      drawingColor: c.drawingColor,
       showOutline: true,
       strokeAnimationSpeed: 1,
       delayBetweenStrokes: 170,
@@ -128,6 +162,14 @@
   });
   if (btnQuiz) btnQuiz.addEventListener("click", function () {
     if (writer) writer.quiz({ showHintAfterMisses: 2 });
+  });
+
+  /* redraw the current character in the new colours */
+  document.addEventListener("themechange", function () {
+    var on = list.querySelector('.ch[aria-pressed="true"]');
+    if (!on) return;
+    var pair = CHARS.filter(function (p) { return p[0] === on.textContent; })[0];
+    if (pair) load(pair[0], pair[1], on);
   });
 
   if (CHARS.length) load(CHARS[0][0], CHARS[0][1], list.querySelector(".ch"));
