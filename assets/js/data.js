@@ -5,6 +5,7 @@ window.SITE_SECTIONS = [
   ["start","Start"],
   ["arrival","Arrival"],
   ["pathway","Pathway"],
+  ["lessons","Lessons"],
   ["characters","Characters"],
   ["phrases","Phrases"],
   ["culture","Culture"],

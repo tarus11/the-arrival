@@ -15,10 +15,12 @@ what each resource is actually good for.
 ## Structure
 
 ```
-index.html              entry point, all eight sections
+index.html              entry point, all nine sections
 assets/css/styles.css   single stylesheet
 assets/js/data.js       section list and character set, edit content here
+assets/js/lessons.js    lesson content (dialogues, words, grammar), edit here
 assets/js/app.js        navigation and character lab behaviour
+assets/js/lessons-app.js  lesson player: audio, quiz, writing pad, progress
 .nojekyll               tells GitHub Pages to serve assets/ as-is
 ```
 
@@ -45,6 +47,17 @@ Text lives in `index.html`, one `<section class="panel">` per nav item.
 The character set lives in `assets/js/data.js` as `SITE_CHARACTERS`, an array
 of `[character, gloss]` pairs. Adding a character requires nothing else;
 stroke data is fetched per character at runtime.
+
+Lessons live in `assets/js/lessons.js` as `SITE_LESSONS`. Each lesson follows
+the communicative, task-based approach of *A Course in Contemporary Chinese*:
+can-do goals, a dialogue in a real Taiwan setting, word cards, grammar
+explained by function, a listening check, a real-world task and an "I can"
+self-check. Setting `ready: true` on a lesson makes it selectable.
+
+Audio uses the browser's built-in Mandarin voice (Taiwan voice preferred).
+To use a real recording for any item, add `audio: "assets/audio/…mp3"` to it;
+the site plays the file and falls back to the browser voice if it fails.
+Progress and the pinyin/bopomofo choice are kept in the learner's browser.
 
 ## Design notes
 

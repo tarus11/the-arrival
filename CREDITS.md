@@ -18,6 +18,19 @@ Character stroke data is loaded at runtime from a public CDN rather than
 bundled into this repository. It carries the Arphic Public License, with
 copyright held by Arphic Technology Co., Ltd. (1999) and Shaunak Kishore (2016).
 
+## Teaching approach
+
+The lessons follow the communicative, task-based approach of *A Course in
+Contemporary Chinese* (當代中文課程), published by the Mandarin Training
+Center, National Taiwan Normal University. Only the method is borrowed: every
+dialogue, word list, explanation and exercise on this site is original, and no
+text, image or audio from the textbook is used.
+
+## Audio
+
+Lesson audio is spoken by the learner's own device through the browser's
+speech synthesis. No audio is downloaded from or stored on any server.
+
 ## Linked resources
 
 Material published by the Ministry of Education, the National Academy for
