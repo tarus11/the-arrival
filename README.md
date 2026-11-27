@@ -1,0 +1,64 @@
+# Landing in Taipei
+
+A Mandarin and culture starter kit for newly arrived international students in Taiwan.
+
+Final project for the Graduate Institute of Digital Learning and Education, National Taiwan University of Science and Technology.
+
+## What this is
+
+A curated route through the free Mandarin learning material that Taiwanese
+public bodies already publish, plus the cultural and administrative context a
+new arrival needs in the first month. The site does not teach Mandarin and does
+not host anyone else's material. It sequences what exists, in English, and says
+what each resource is actually good for.
+
+## Structure
+
+```
+index.html              entry point, all eight sections
+assets/css/styles.css   single stylesheet
+assets/js/data.js       section list and character set, edit content here
+assets/js/app.js        navigation and character lab behaviour
+.nojekyll               tells GitHub Pages to serve assets/ as-is
+```
+
+No build step, no dependencies to install. Open `index.html` directly or serve
+the folder with any static server.
+
+```bash
+python3 -m http.server 8000
+```
+
+## Deploying to GitHub Pages
+
+1. Push this folder to a repository.
+2. Settings → Pages → Source → Deploy from a branch → `main` / root.
+3. The `.nojekyll` file is already present, which stops Jekyll from
+   interfering with the `assets/` directory.
+
+A free GitHub account publishes Pages only from public repositories. The
+GitHub Student Developer Pack lifts that restriction.
+
+## Editing content
+
+Text lives in `index.html`, one `<section class="panel">` per nav item.
+The character set lives in `assets/js/data.js` as `SITE_CHARACTERS`, an array
+of `[character, gloss]` pairs. Adding a character requires nothing else;
+stroke data is fetched per character at runtime.
+
+## Design notes
+
+The palette is jade and celadon on a cool off-white. Signal red is reserved
+for time-critical content, so it appears only on the residence permit card
+and the document-copies warning. Using red as a brand colour would have
+spent it.
+
+Type is Figtree with Noto Sans TC for Chinese. The route graphic on the
+start page runs horizontally above 820px and vertically below it.
+
+## Licensing
+
+All written content is the author's own. Third-party components and their
+licences are listed in CREDITS.md and on the site's Credits page.
+
+No content from any commercial textbook is reproduced here.
