@@ -101,12 +101,61 @@
     };
   };
 
+  /* ---------- traditional / simplified ---------- */
+  /* Content is written in traditional characters, which Taiwan uses.
+     SITE_SIMPLIFIED (data.js) maps each character whose simplified form
+     differs. Every [data-cs] button on the page switches the whole site. */
+  var SIMP = window.SITE_SIMPLIFIED || {};
+  var charset = "trad";
+  try { if (JSON.parse(localStorage.getItem("lit.charset")) === "simp") charset = "simp"; } catch (e) {}
+
+  window.litCharset = function () { return charset; };
+  window.litCv = function (s) {
+    s = String(s);
+    if (charset !== "simp") return s;
+    return s.replace(/[㐀-鿿]/g, function (c) { return SIMP[c] || c; });
+  };
+
+  /* Static Chinese text, such as the Phrases section, is converted in place.
+     The original traditional text is kept so switching back is lossless. */
+  var originals = new WeakMap();
+  function convertStatic() {
+    document.querySelectorAll("[data-cs-static]").forEach(function (el) {
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walk.nextNode())) {
+        if (!originals.has(node)) {
+          if (!/[㐀-鿿]/.test(node.nodeValue)) continue;
+          originals.set(node, node.nodeValue);
+        }
+        node.nodeValue = window.litCv(originals.get(node));
+      }
+    });
+  }
+
+  function setCharset(s, announce) {
+    charset = s;
+    document.body.dataset.charset = s;
+    document.querySelectorAll("[data-cs]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.cs === s ? "true" : "false");
+    });
+    try { localStorage.setItem("lit.charset", JSON.stringify(s)); } catch (e) {}
+    convertStatic();
+    if (announce) document.dispatchEvent(new CustomEvent("charsetchange"));
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-cs]") : null;
+    if (b && b.dataset.cs !== charset) setCharset(b.dataset.cs, true);
+  });
+  setCharset(charset, false);
+
   /* ---------- character lab ---------- */
   var list = document.getElementById("charlist");
   var stageChar = document.getElementById("stageChar");
   var stageGloss = document.getElementById("stageGloss");
   var host = document.getElementById("writer");
   var writer = null;
+  var current = 0;
 
   if (!list || !host) return;
 
@@ -114,11 +163,28 @@
     host.innerHTML = '<p class="fallback">' + msg + "</p>";
   }
 
-  function load(ch, gloss, btn) {
+  /* Draws the character list in the current character set. */
+  function renderList() {
+    list.innerHTML = "";
+    CHARS.forEach(function (pair, i) {
+      var ch = window.litCv(pair[0]), gloss = window.litCv(pair[1]);
+      var b = document.createElement("button");
+      b.className = "ch zh";
+      b.textContent = ch;
+      b.setAttribute("aria-pressed", i === current ? "true" : "false");
+      b.setAttribute("aria-label", "Practise " + ch + ", meaning " + gloss);
+      b.addEventListener("click", function () { load(i); });
+      list.appendChild(b);
+    });
+  }
+
+  function load(i) {
+    current = i;
+    var ch = window.litCv(CHARS[i][0]);
     stageChar.textContent = ch;
-    stageGloss.textContent = gloss;
-    list.querySelectorAll(".ch").forEach(function (x) {
-      x.setAttribute("aria-pressed", x === btn ? "true" : "false");
+    stageGloss.textContent = window.litCv(CHARS[i][1]);
+    list.querySelectorAll(".ch").forEach(function (x, xi) {
+      x.setAttribute("aria-pressed", xi === i ? "true" : "false");
     });
     host.innerHTML = "";
     writer = null;
@@ -145,16 +211,6 @@
     });
   }
 
-  CHARS.forEach(function (pair) {
-    var b = document.createElement("button");
-    b.className = "ch";
-    b.textContent = pair[0];
-    b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", "Practise " + pair[0] + ", meaning " + pair[1]);
-    b.addEventListener("click", function () { load(pair[0], pair[1], b); });
-    list.appendChild(b);
-  });
-
   var btnAnim = document.getElementById("btnAnim");
   var btnQuiz = document.getElementById("btnQuiz");
   if (btnAnim) btnAnim.addEventListener("click", function () {
@@ -166,11 +222,14 @@
 
   /* redraw the current character in the new colours */
   document.addEventListener("themechange", function () {
-    var on = list.querySelector('.ch[aria-pressed="true"]');
-    if (!on) return;
-    var pair = CHARS.filter(function (p) { return p[0] === on.textContent; })[0];
-    if (pair) load(pair[0], pair[1], on);
+    if (CHARS.length) load(current);
+  });
+  /* redraw the list and the current character in the new character set */
+  document.addEventListener("charsetchange", function () {
+    if (!CHARS.length) return;
+    renderList();
+    load(current);
   });
 
-  if (CHARS.length) load(CHARS[0][0], CHARS[0][1], list.querySelector(".ch"));
+  if (CHARS.length) { renderList(); load(0); }
 })();

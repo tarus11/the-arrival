@@ -12,13 +12,8 @@
   if (!pick || !body || !LESSONS.length) return;
 
   /* ---------- traditional / simplified ---------- */
-  var SIMP = window.SITE_SIMPLIFIED || {};
-  var charset = "trad";
-  function cv(s) {
-    s = String(s);
-    if (charset !== "simp") return s;
-    return s.replace(/[㐀-鿿]/g, function (c) { return SIMP[c] || c; });
-  }
+  /* The switch itself lives in app.js and applies site-wide. */
+  var cv = window.litCv || function (s) { return String(s); };
 
   /* ---------- small helpers ---------- */
   /* Every piece of lesson text passes through esc, so it also applies the
@@ -128,16 +123,9 @@
   scriptBtns.forEach(function (b) { b.addEventListener("click", function () { setScript(b.dataset.rd); }); });
   setScript(store("script") === "zy" ? "zy" : "py");
 
-  var csBtns = document.querySelectorAll("[data-cs]");
-  function setCharset(s, rerender) {
-    charset = s;
-    document.body.dataset.charset = s;
-    csBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cs === s ? "true" : "false"); });
-    store("charset", s);
-    if (rerender && active) open(active);
-  }
-  csBtns.forEach(function (b) { b.addEventListener("click", function () { setCharset(b.dataset.cs, true); }); });
-  setCharset(store("charset") === "simp" ? "simp" : "trad", false);
+  document.addEventListener("charsetchange", function () {
+    if (active) open(active); else renderPick();
+  });
 
   /* ---------- lesson picker ---------- */
   var active = null;

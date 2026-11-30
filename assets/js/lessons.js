@@ -12,23 +12,6 @@
    Pronunciation follows Taiwan standard usage (for example 認識 rènshì,
    亞 yǎ). Have a native speaker review new lessons before publishing. */
 
-/* Traditional → simplified, for the switch in the Lessons toolbar.
-   Lessons are written in traditional characters, which Taiwan uses.
-   Only characters whose simplified form differs need an entry. When a new
-   lesson uses a character that differs, add the pair here, or it will show
-   in its traditional form in simplified mode. */
-window.SITE_SIMPLIFIED = {
-  "亞":"亚", "來":"来", "個":"个", "內":"内", "兩":"两", "員":"员", "問":"问", "嗎":"吗", "嚨":"咙", "國":"国",
-  "塊":"块", "學":"学", "對":"对", "師":"师", "帶":"带", "廁":"厕", "後":"后", "掛":"挂", "換":"换", "時":"时",
-  "條":"条", "樣":"样", "檯":"台", "櫃":"柜", "歡":"欢", "氣":"气", "沒":"没", "漢":"汉", "漿":"浆", "灣":"湾",
-  "無":"无", "煩":"烦", "熱":"热", "燈":"灯", "燒":"烧", "當":"当", "發":"发", "糰":"团", "紅":"红", "紹":"绍",
-  "綠":"绿", "線":"线", "臨":"临", "臺":"台", "興":"兴", "蔔":"卜", "藍":"蓝", "藥":"药", "蘿":"萝", "號":"号",
-  "裡":"里", "計":"计", "診":"诊", "認":"认", "請":"请", "謝":"谢", "識":"识", "護":"护", "貴":"贵", "賓":"宾",
-  "車":"车", "載":"载", "轉":"转", "這":"这", "遊":"游", "運":"运", "過":"过", "遠":"远", "還":"还", "邊":"边",
-  "醫":"医", "錢":"钱", "鐘":"钟", "鐵":"铁", "門":"门", "開":"开", "間":"间", "闆":"板", "韓":"韩", "頭":"头",
-  "飯":"饭", "飲":"饮", "餅":"饼", "馬":"马", "麵":"面", "麼":"么", "點":"点", "齒":"齿"
-};
-
 window.SITE_LESSONS = [
   {
     id: "intro",
