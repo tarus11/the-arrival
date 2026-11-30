@@ -11,15 +11,9 @@
   var body = document.getElementById("lessonBody");
   if (!pick || !body || !LESSONS.length) return;
 
-  /* ---------- traditional / simplified ---------- */
-  /* The switch itself lives in app.js and applies site-wide. */
-  var cv = window.litCv || function (s) { return String(s); };
-
   /* ---------- small helpers ---------- */
-  /* Every piece of lesson text passes through esc, so it also applies the
-     character set. English text is unaffected. */
   function esc(s) {
-    return cv(s).replace(/[&<>"']/g, function (c) {
+    return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
@@ -37,8 +31,18 @@
     }
     return a;
   }
+  /* The reading shown under Chinese text: bopomofo (zhuyin), as taught in Taiwan. */
   function reading(item) {
-    return '<span class="rd-py">' + esc(item.py) + '</span><span class="rd-zy zh">' + esc(item.zy) + "</span>";
+    return '<span class="rd zh">' + esc(item.zy) + "</span>";
+  }
+  /* The words a lesson's Practice tab uses: its word cards plus its extra
+     list (countries, numbers, menu items…), each used once. */
+  function practicePool(l) {
+    var seen = {}, out = [];
+    (l.words || []).concat(l.extra ? l.extra.items : []).forEach(function (w) {
+      if (!seen[w.zh]) { seen[w.zh] = 1; out.push(w); }
+    });
+    return out;
   }
   var PLAY_ICON = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
   function playBtn(ref, label) {
@@ -100,6 +104,7 @@
     if (!item.audio) return speak(item.zh, rate);
     return new Promise(function (resolve) {
       var a = new Audio(item.audio);
+      if (rate && rate < 0.8) a.playbackRate = 0.75;
       current = a;
       var fellBack = false;
       function fallback() {
@@ -112,20 +117,6 @@
       if (p && p.catch) p.catch(fallback);
     });
   }
-
-  /* ---------- pinyin / zhuyin switch ---------- */
-  var scriptBtns = document.querySelectorAll("[data-rd]");
-  function setScript(s) {
-    document.body.dataset.script = s;
-    scriptBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.rd === s ? "true" : "false"); });
-    store("script", s);
-  }
-  scriptBtns.forEach(function (b) { b.addEventListener("click", function () { setScript(b.dataset.rd); }); });
-  setScript(store("script") === "zy" ? "zy" : "py");
-
-  document.addEventListener("charsetchange", function () {
-    if (active) open(active); else renderPick();
-  });
 
   /* ---------- lesson picker ---------- */
   var active = null;
@@ -216,8 +207,12 @@
           '<span class="chip-en">' + esc(c.en) + "</span></button>";
       }).join("") + "</div>" : "";
 
-    var check = '<p class="lintro">Listen, then pick the meaning. Five words from this lesson, in random order.</p>' +
-      '<div class="quiz" id="quiz"><button class="btn" id="quizStart">Start the check</button></div>';
+    var nPractice = practicePool(l).length;
+    var check = '<div class="pcta">' +
+        '<div><p class="pcta-t">Practise all ' + nPractice + " words from this lesson</p>" +
+        '<p class="pcta-s">Character recognition, listening, and a match-all test.</p></div>' +
+        '<button class="btn" data-practice="' + esc(l.id) + '">Open practice</button>' +
+      "</div>";
 
     var task = '<div class="note"><p>' + esc(l.task) + "</p></div>";
 
@@ -240,7 +235,7 @@
       step(++n, "The words", words) +
       step(++n, "How it works", grammar) +
       (l.extra ? step(++n, l.extra.title, extra) : "") +
-      step(++n, "Check yourself", check) +
+      step(++n, "Practise the words", check) +
       step(++n, "Try it for real", task) +
       step(++n, "I can…", ican);
 
@@ -290,68 +285,17 @@
         renderPick();
       });
     });
-
-    document.getElementById("quizStart").addEventListener("click", function () { quiz(l); });
   }
 
-  /* one delegated listener for every play and write button in the lesson */
+  /* one delegated listener for every play, write and practice button in the lesson */
   body.addEventListener("click", function (e) {
     var p = e.target.closest("[data-play]");
     if (p && refs[p.dataset.play]) { stopAudio(); play(refs[p.dataset.play]); return; }
     var w = e.target.closest("[data-write]");
-    if (w && refs[w.dataset.write]) openPad(refs[w.dataset.write]);
+    if (w && refs[w.dataset.write]) { openPad(refs[w.dataset.write]); return; }
+    var pr = e.target.closest("[data-practice]");
+    if (pr) document.dispatchEvent(new CustomEvent("practiceopen", { detail: pr.dataset.practice }));
   });
-
-  /* ---------- listening check ---------- */
-  function quiz(l) {
-    var host = document.getElementById("quiz");
-    var qs = shuffle(l.words).slice(0, Math.min(5, l.words.length));
-    var i = 0, score = 0;
-
-    function render() {
-      var w = qs[i];
-      var others = shuffle(l.words.filter(function (x) { return x !== w; })).slice(0, 3);
-      var opts = shuffle(others.concat([w]));
-      host.innerHTML =
-        '<p class="qcount">Word ' + (i + 1) + " of " + qs.length + "</p>" +
-        '<button class="btn ghost qlisten" id="qListen">' + PLAY_ICON + " Listen again</button>" +
-        '<div class="qopts">' + opts.map(function (o, oi) {
-          return '<button class="qopt" data-o="' + oi + '">' + esc(o.en) + "</button>";
-        }).join("") + "</div>" +
-        '<p class="qfeed" id="qFeed" aria-live="polite"></p>';
-      document.getElementById("qListen").addEventListener("click", function () { stopAudio(); play(w); });
-      host.querySelectorAll(".qopt").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var chosen = opts[Number(b.dataset.o)];
-          var right = chosen === w;
-          if (right) score++;
-          host.querySelectorAll(".qopt").forEach(function (x) {
-            x.disabled = true;
-            if (opts[Number(x.dataset.o)] === w) x.classList.add("right");
-          });
-          if (!right) b.classList.add("wrong");
-          var feed = document.getElementById("qFeed");
-          feed.innerHTML = (right ? "Right. " : "Not quite. ") +
-            '<span class="zh">' + esc(w.zh) + "</span> " + reading(w) + " means <strong>" + esc(w.en) + "</strong>." +
-            ' <button class="btn" id="qNext">' + (i + 1 < qs.length ? "Next word" : "See result") + "</button>";
-          document.getElementById("qNext").addEventListener("click", function () {
-            i++;
-            if (i < qs.length) render(); else finish();
-          });
-        });
-      });
-      stopAudio();
-      play(w);
-    }
-    function finish() {
-      host.innerHTML = '<p class="qscore">' + score + " of " + qs.length + " right.</p>" +
-        "<p>" + (score === qs.length ? "Every one. Move on to the task."
-          : "Replay the words you missed in step 3, then try again.") + "</p>" +
-        '<button class="btn ghost" id="qAgain">Try again</button>';
-      document.getElementById("qAgain").addEventListener("click", function () { quiz(l); });
-    }
-    render();
-  }
 
   /* ---------- writing pad ---------- */
   var pad = document.getElementById("writepad");
@@ -365,7 +309,7 @@
 
   function openPad(word) {
     if (!pad || typeof pad.showModal !== "function") return;
-    var chars = Array.from(cv(word.zh)).filter(function (c) { return /[㐀-鿿]/.test(c); });
+    var chars = Array.from(word.zh).filter(function (c) { return /[㐀-鿿]/.test(c); });
     pad.querySelector(".pad-word").innerHTML = '<span class="zh">' + esc(word.zh) + "</span> " + reading(word) +
       ' <span class="pad-en">' + esc(word.en) + "</span>";
     var tabs = pad.querySelector(".pad-tabs");
@@ -411,6 +355,13 @@
     pad.querySelector("#padClose").addEventListener("click", function () { pad.close(); });
     pad.addEventListener("click", function (e) { if (e.target === pad) pad.close(); });
   }
+
+  /* Shared with practice.js, which builds the Practice tab on the same
+     audio, readings and writing pad. */
+  window.litLessons = {
+    lessons: LESSONS, pool: practicePool, esc: esc, reading: reading, shuffle: shuffle, store: store,
+    play: play, stopAudio: stopAudio, openPad: openPad, PLAY_ICON: PLAY_ICON
+  };
 
   /* stop any audio when the learner leaves the Lessons section */
   window.addEventListener("hashchange", stopAudio);

@@ -101,55 +101,8 @@
     };
   };
 
-  /* ---------- traditional / simplified ---------- */
-  /* Content is written in traditional characters, which Taiwan uses.
-     SITE_SIMPLIFIED (data.js) maps each character whose simplified form
-     differs. Every [data-cs] button on the page switches the whole site. */
-  var SIMP = window.SITE_SIMPLIFIED || {};
-  var charset = "trad";
-  try { if (JSON.parse(localStorage.getItem("lit.charset")) === "simp") charset = "simp"; } catch (e) {}
-
-  window.litCharset = function () { return charset; };
-  window.litCv = function (s) {
-    s = String(s);
-    if (charset !== "simp") return s;
-    return s.replace(/[㐀-鿿]/g, function (c) { return SIMP[c] || c; });
-  };
-
-  /* Static Chinese text, such as the Phrases section, is converted in place.
-     The original traditional text is kept so switching back is lossless. */
-  var originals = new WeakMap();
-  function convertStatic() {
-    document.querySelectorAll("[data-cs-static]").forEach(function (el) {
-      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      var node;
-      while ((node = walk.nextNode())) {
-        if (!originals.has(node)) {
-          if (!/[㐀-鿿]/.test(node.nodeValue)) continue;
-          originals.set(node, node.nodeValue);
-        }
-        node.nodeValue = window.litCv(originals.get(node));
-      }
-    });
-  }
-
-  function setCharset(s, announce) {
-    charset = s;
-    document.body.dataset.charset = s;
-    document.querySelectorAll("[data-cs]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.cs === s ? "true" : "false");
-    });
-    try { localStorage.setItem("lit.charset", JSON.stringify(s)); } catch (e) {}
-    convertStatic();
-    if (announce) document.dispatchEvent(new CustomEvent("charsetchange"));
-  }
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-cs]") : null;
-    if (b && b.dataset.cs !== charset) setCharset(b.dataset.cs, true);
-  });
-  setCharset(charset, false);
-
   /* ---------- character lab ---------- */
+  /* All Chinese on the site is in traditional characters, as used in Taiwan. */
   var list = document.getElementById("charlist");
   var stageChar = document.getElementById("stageChar");
   var stageGloss = document.getElementById("stageGloss");
@@ -163,11 +116,10 @@
     host.innerHTML = '<p class="fallback">' + msg + "</p>";
   }
 
-  /* Draws the character list in the current character set. */
   function renderList() {
     list.innerHTML = "";
     CHARS.forEach(function (pair, i) {
-      var ch = window.litCv(pair[0]), gloss = window.litCv(pair[1]);
+      var ch = pair[0], gloss = pair[1];
       var b = document.createElement("button");
       b.className = "ch zh";
       b.textContent = ch;
@@ -180,9 +132,9 @@
 
   function load(i) {
     current = i;
-    var ch = window.litCv(CHARS[i][0]);
+    var ch = CHARS[i][0];
     stageChar.textContent = ch;
-    stageGloss.textContent = window.litCv(CHARS[i][1]);
+    stageGloss.textContent = CHARS[i][1];
     list.querySelectorAll(".ch").forEach(function (x, xi) {
       x.setAttribute("aria-pressed", xi === i ? "true" : "false");
     });
@@ -224,12 +176,5 @@
   document.addEventListener("themechange", function () {
     if (CHARS.length) load(current);
   });
-  /* redraw the list and the current character in the new character set */
-  document.addEventListener("charsetchange", function () {
-    if (!CHARS.length) return;
-    renderList();
-    load(current);
-  });
-
   if (CHARS.length) { renderList(); load(0); }
 })();

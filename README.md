@@ -20,7 +20,8 @@ assets/css/styles.css   single stylesheet
 assets/js/data.js       section list and character set, edit content here
 assets/js/lessons.js    lesson content (dialogues, words, grammar), edit here
 assets/js/app.js        navigation and character lab behaviour
-assets/js/lessons-app.js  lesson player: audio, quiz, writing pad, progress
+assets/js/lessons-app.js  lesson player: audio, writing pad, progress
+assets/js/practice.js   Practice tab: recognition, listening, match all
 .nojekyll               tells GitHub Pages to serve assets/ as-is
 ```
 
@@ -54,17 +55,22 @@ can-do goals, a dialogue in a real Taiwan setting, word cards, grammar
 explained by function, a listening check, a real-world task and an "I can"
 self-check. Setting `ready: true` on a lesson makes it selectable.
 
+The Lessons section has a Practice tab with three sets over each lesson's
+words (its word cards plus its extra list): 1. Character recognition
+(character → meaning, meaning → character, character → bopomofo),
+2. Listening, and 3. Match all, in Practice mode (each word plays once, with
+feedback) or Test mode (each word plays twice, results at the end). Best
+scores are kept in the learner's browser.
+
 Audio uses the browser's built-in Mandarin voice (Taiwan voice preferred).
 To use a real recording for any item, add `audio: "assets/audio/…mp3"` to it;
 the site plays the file and falls back to the browser voice if it fails.
-Progress and the pinyin/bopomofo choice are kept in the learner's browser.
+Progress is kept in the learner's browser.
 
-All Chinese on the site is written in traditional characters. A Traditional |
-Simplified switch, shown in the Lessons, Characters and Phrases sections,
-converts the whole site at once. It uses `SITE_SIMPLIFIED` in `data.js`, a
-list of only the characters whose simplified form differs. When new content
-uses such a character, add its pair there. Static HTML is converted only
-inside elements marked `data-cs-static`.
+All Chinese on the site is in traditional characters, with bopomofo
+(ㄅㄆㄇㄈ) as the only pronunciation guide and English for meaning, the way
+Taiwan teaches it. There is no simplified or pinyin version. Each lesson item
+carries `zh` (traditional characters), `zy` (bopomofo) and `en` (English).
 
 ## Design notes
 
