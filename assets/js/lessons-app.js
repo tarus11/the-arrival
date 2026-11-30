@@ -11,9 +11,20 @@
   var body = document.getElementById("lessonBody");
   if (!pick || !body || !LESSONS.length) return;
 
+  /* ---------- traditional / simplified ---------- */
+  var SIMP = window.SITE_SIMPLIFIED || {};
+  var charset = "trad";
+  function cv(s) {
+    s = String(s);
+    if (charset !== "simp") return s;
+    return s.replace(/[㐀-鿿]/g, function (c) { return SIMP[c] || c; });
+  }
+
   /* ---------- small helpers ---------- */
+  /* Every piece of lesson text passes through esc, so it also applies the
+     character set. English text is unaffected. */
   function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
+    return cv(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
@@ -117,6 +128,17 @@
   scriptBtns.forEach(function (b) { b.addEventListener("click", function () { setScript(b.dataset.rd); }); });
   setScript(store("script") === "zy" ? "zy" : "py");
 
+  var csBtns = document.querySelectorAll("[data-cs]");
+  function setCharset(s, rerender) {
+    charset = s;
+    document.body.dataset.charset = s;
+    csBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cs === s ? "true" : "false"); });
+    store("charset", s);
+    if (rerender && active) open(active);
+  }
+  csBtns.forEach(function (b) { b.addEventListener("click", function () { setCharset(b.dataset.cs, true); }); });
+  setCharset(store("charset") === "simp" ? "simp" : "trad", false);
+
   /* ---------- lesson picker ---------- */
   var active = null;
   var refs = {};
@@ -155,6 +177,7 @@
     stopAudio();
     active = l;
     store("lesson", l.id);
+    body.classList.remove("hide-en");
     refs = {};
     function ref(key, item) { refs[key] = item; return key; }
 
@@ -173,7 +196,8 @@
             '<p class="drd">' + reading(d) + "</p>" +
             '<p class="den">' + esc(d.en) + "</p></div>" +
           "</div></li>";
-      }).join("") + "</ol>";
+      }).join("") + "</ol>" +
+      (l.tip ? '<div class="note tip"><p><strong>Good to know.</strong> ' + esc(l.tip) + "</p></div>" : "");
 
     var words = '<div class="words">' + l.words.map(function (w, i) {
       return '<div class="word">' +
@@ -353,7 +377,7 @@
 
   function openPad(word) {
     if (!pad || typeof pad.showModal !== "function") return;
-    var chars = Array.from(word.zh).filter(function (c) { return /[㐀-鿿]/.test(c); });
+    var chars = Array.from(cv(word.zh)).filter(function (c) { return /[㐀-鿿]/.test(c); });
     pad.querySelector(".pad-word").innerHTML = '<span class="zh">' + esc(word.zh) + "</span> " + reading(word) +
       ' <span class="pad-en">' + esc(word.en) + "</span>";
     var tabs = pad.querySelector(".pad-tabs");

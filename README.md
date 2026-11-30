@@ -59,6 +59,11 @@ To use a real recording for any item, add `audio: "assets/audio/…mp3"` to it;
 the site plays the file and falls back to the browser voice if it fails.
 Progress and the pinyin/bopomofo choice are kept in the learner's browser.
 
+Lessons are written in traditional characters. A Traditional | Simplified
+switch converts them on the fly using `SITE_SIMPLIFIED` in `lessons.js`, a
+list of only the characters whose simplified form differs. When a new lesson
+uses such a character, add its pair there.
+
 ## Design notes
 
 The palette is jade and celadon on a cool off-white. Signal red is reserved

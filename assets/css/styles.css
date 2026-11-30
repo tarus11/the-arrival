@@ -289,6 +289,8 @@ body[data-script="zy"] .rd-zy{display:inline}
 .dzh{font-size:1.3rem;font-weight:500;margin:0;line-height:1.45}
 .drd{margin:2px 0 0;color:var(--jade-deep);font-size:15px}
 .den{margin:2px 0 0;color:var(--muted);font-size:15px}
+.dline.who-C .dwho{color:var(--jade-deep)}
+.note.tip{border-left-color:var(--amber);margin-top:16px}
 .hide-en .den,.hide-en .exen{visibility:hidden}
 
 .words{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
