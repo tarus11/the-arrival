@@ -1,10 +1,10 @@
-/* Landing in Taipei — behaviour
-   Single-page section switching, mobile drawer, and the character lab. */
+/* The Arrival — behaviour
+   Single-page section switching, mobile drawer and light/dark theme.
+   The character index lives in characters.js. */
 (function () {
   "use strict";
 
   var SECTIONS = window.SITE_SECTIONS || [];
-  var CHARS = window.SITE_CHARACTERS || [];
 
   var nav = document.getElementById("nav");
   var drawerNav = document.getElementById("drawerNav");
@@ -29,8 +29,13 @@
     burger.setAttribute("aria-expanded", "false");
   }
 
+  /* id is a section id, optionally followed by a sub-path, e.g. "blog/welcome"
+     for one blog post. Sections hear about the full path via "sectionchange". */
   function show(id, push) {
-    if (!document.getElementById(id)) id = "start";
+    var full = id || "";
+    id = full.split("/")[0];
+    if (!document.getElementById(id) || !document.getElementById(id).classList.contains("panel")) { id = "start"; full = "start"; }
+    if (push) full = id;
     document.querySelectorAll(".panel").forEach(function (p) {
       p.classList.toggle("on", p.id === id);
     });
@@ -43,6 +48,7 @@
     if (push && history.replaceState) history.replaceState(null, "", "#" + id);
     if (push) window.scrollTo({ top: 0, behavior: "auto" });
     closeDrawer();
+    document.dispatchEvent(new CustomEvent("sectionchange", { detail: full }));
   }
 
   if (burger) {
@@ -100,81 +106,4 @@
       drawingColor: v("--jade")
     };
   };
-
-  /* ---------- character lab ---------- */
-  /* All Chinese on the site is in traditional characters, as used in Taiwan. */
-  var list = document.getElementById("charlist");
-  var stageChar = document.getElementById("stageChar");
-  var stageGloss = document.getElementById("stageGloss");
-  var host = document.getElementById("writer");
-  var writer = null;
-  var current = 0;
-
-  if (!list || !host) return;
-
-  function fallback(msg) {
-    host.innerHTML = '<p class="fallback">' + msg + "</p>";
-  }
-
-  function renderList() {
-    list.innerHTML = "";
-    CHARS.forEach(function (pair, i) {
-      var ch = pair[0], gloss = pair[1];
-      var b = document.createElement("button");
-      b.className = "ch zh";
-      b.textContent = ch;
-      b.setAttribute("aria-pressed", i === current ? "true" : "false");
-      b.setAttribute("aria-label", "Practise " + ch + ", meaning " + gloss);
-      b.addEventListener("click", function () { load(i); });
-      list.appendChild(b);
-    });
-  }
-
-  function load(i) {
-    current = i;
-    var ch = CHARS[i][0];
-    stageChar.textContent = ch;
-    stageGloss.textContent = CHARS[i][1];
-    list.querySelectorAll(".ch").forEach(function (x, xi) {
-      x.setAttribute("aria-pressed", xi === i ? "true" : "false");
-    });
-    host.innerHTML = "";
-    writer = null;
-
-    if (typeof HanziWriter === "undefined") {
-      fallback("Stroke data could not load. Check your connection and reload.");
-      return;
-    }
-    var c = window.litWriterColors();
-    writer = HanziWriter.create("writer", ch, {
-      width: 220,
-      height: 220,
-      padding: 5,
-      strokeColor: c.strokeColor,
-      radicalColor: c.radicalColor,
-      outlineColor: c.outlineColor,
-      drawingColor: c.drawingColor,
-      showOutline: true,
-      strokeAnimationSpeed: 1,
-      delayBetweenStrokes: 170,
-      onLoadCharDataError: function () {
-        fallback("No stroke data available for " + ch + ".");
-      }
-    });
-  }
-
-  var btnAnim = document.getElementById("btnAnim");
-  var btnQuiz = document.getElementById("btnQuiz");
-  if (btnAnim) btnAnim.addEventListener("click", function () {
-    if (writer) writer.animateCharacter();
-  });
-  if (btnQuiz) btnQuiz.addEventListener("click", function () {
-    if (writer) writer.quiz({ showHintAfterMisses: 2 });
-  });
-
-  /* redraw the current character in the new colours */
-  document.addEventListener("themechange", function () {
-    if (CHARS.length) load(current);
-  });
-  if (CHARS.length) { renderList(); load(0); }
 })();

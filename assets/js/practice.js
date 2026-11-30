@@ -1,4 +1,4 @@
-/* Landing in Taipei — practice
+/* The Arrival — practice
    The Practice tab of the Lessons section. Three exercise sets over each
    lesson's words:
      1. Character recognition  (character → meaning, meaning → character,

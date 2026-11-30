@@ -2,7 +2,7 @@
 
 ## Original content
 
-All written content on this site, including the pathway sequencing, phrase
+All written content on this site, including the learning route, lessons, blog posts, phrase
 selection, culture notes and resource assessments, is the author's own work.
 
 ## Third-party components

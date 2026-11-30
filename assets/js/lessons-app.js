@@ -1,4 +1,4 @@
-/* Landing in Taipei — lessons
+/* The Arrival — lessons
    Renders SITE_LESSONS: dialogue, word cards, grammar notes, a listening
    check, a real-world task and an "I can" checklist. Audio plays a recording
    when a lesson item has one, and otherwise uses the browser's own Mandarin

@@ -1,4 +1,4 @@
-# Landing in Taipei
+# The Arrival
 
 A Mandarin and culture starter kit for newly arrived international students in Taiwan.
 
@@ -19,9 +19,12 @@ index.html              entry point, all nine sections
 assets/css/styles.css   single stylesheet
 assets/js/data.js       section list and character set, edit content here
 assets/js/lessons.js    lesson content (dialogues, words, grammar), edit here
-assets/js/app.js        navigation and character lab behaviour
+assets/js/app.js        navigation and light/dark theme
+assets/js/characters.js  character index: search, filter, audio, strokes
 assets/js/lessons-app.js  lesson player: audio, writing pad, progress
 assets/js/practice.js   Practice tab: recognition, listening, match all
+assets/js/posts.js      blog posts, edit here
+assets/js/blog.js      blog list and post pages
 .nojekyll               tells GitHub Pages to serve assets/ as-is
 ```
 
@@ -45,9 +48,16 @@ GitHub Student Developer Pack lifts that restriction.
 ## Editing content
 
 Text lives in `index.html`, one `<section class="panel">` per nav item.
-The character set lives in `assets/js/data.js` as `SITE_CHARACTERS`, an array
-of `[character, gloss]` pairs. Adding a character requires nothing else;
-stroke data is fetched per character at runtime.
+The Characters section is a searchable index of every word on the site: all
+lesson words plus the core characters in `assets/js/data.js` (`SITE_CHARACTERS`,
+an array of `[character, meaning, bopomofo]`). Adding a lesson word or a core
+character adds it to the index automatically; stroke data is fetched per
+character at runtime.
+
+Blog posts live in `assets/js/posts.js` as `SITE_POSTS`. Each post has a
+`slug`, `title`, `date`, `tags`, `summary` and `body`; the file's header
+explains the body format. Posts are listed newest first, and each has its own
+link, `#blog/<slug>`. The Blog is the last item in the navigation.
 
 Lessons live in `assets/js/lessons.js` as `SITE_LESSONS`. Each lesson follows
 the communicative, task-based approach of *A Course in Contemporary Chinese*:
@@ -77,7 +87,9 @@ carries `zh` (traditional characters), `zy` (bopomofo) and `en` (English).
 The palette is jade and celadon on a cool off-white. Signal red is reserved
 for time-critical content, so it appears only on the residence permit card
 and the document-copies warning. Using red as a brand colour would have
-spent it.
+spent it. The one exception is the character index,
+where readings are coloured by tone (first green, second blue, third amber,
+fourth red, neutral grey), following the usual Mandarin teaching convention.
 
 Type is Figtree with Noto Sans TC for Chinese. The route graphic on the
 start page runs horizontally above 820px and vertically below it.
