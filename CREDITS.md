@@ -20,11 +20,13 @@ copyright held by Arphic Technology Co., Ltd. (1999) and Shaunak Kishore (2016).
 
 ## Teaching approach
 
-The lessons follow the communicative, task-based approach of *A Course in
-Contemporary Chinese* (當代中文課程), published by the Mandarin Training
-Center, National Taiwan Normal University. Only the method is borrowed: every
-dialogue, word list, explanation and exercise on this site is original, and no
-text, image or audio from the textbook is used.
+The lessons follow the structure and the communicative, task-based approach
+of *A Course in Contemporary Chinese* (當代中文課程), published by the
+Mandarin Training Center, National Taiwan Normal University: two parts per
+lesson, each with a dialogue and vocabulary list, then grammar, culture notes,
+tasks and a self-check. Only the structure and method are borrowed: every
+dialogue, word list, name, explanation and exercise on this site is original,
+and no text, image or audio from the textbook is used.
 
 ## Audio
 

@@ -133,7 +133,7 @@
 
 <!-- ============ LESSONS ============ -->
 <section class="panel" id="lessons"><div class="wrap">
-  <div class="phead"><p class="kicker">Speak from week one</p><h2>Lessons</h2><p class="sub">Short lessons built around real situations. Every word comes with audio, bopomofo and the characters to write it.</p></div>
+  <div class="phead"><p class="kicker">Speak from week one</p><h2>Lessons</h2><p class="sub">Short lessons built around real situations. Every word comes with traditional characters, bopomofo, pinyin, English, audio and its stroke order.</p></div>
   <div class="ltools">
     <p class="voice-note" id="voiceNote" hidden>This browser has no Mandarin voice, so audio may not play or may sound wrong. Chrome, Edge and Safari include one, as do most phones.</p>
   </div>
@@ -156,7 +156,7 @@
 
 <!-- ============ CHARACTERS ============ -->
 <section class="panel" id="characters"><div class="wrap">
-  <div class="phead"><p class="kicker">Practice</p><h2>Character index</h2><p class="sub">Every word on the site. Search by character, bopomofo or meaning, then listen or practise the strokes.</p></div>
+  <div class="phead"><p class="kicker">Practice</p><h2>Character index</h2><p class="sub">Every word on the site, tagged by lesson part. Search by character, bopomofo, pinyin or meaning, then listen or study the stroke order.</p></div>
   <div class="cx-tools">
     <label class="cx-search">
       <span class="sr-only">Search the character index</span>
@@ -180,7 +180,7 @@
     <div class="firstword">
       <p class="cap">Learn this one first</p>
       <div class="big zh">不好意思</div>
-      <p class="say zh">ㄅㄨˋ ㄏㄠˇ ㄧˋ ˙ㄙ</p>
+      <p class="say"><span class="zh">ㄅㄨˋ ㄏㄠˇ ㄧˋ ˙ㄙ</span> · bù hǎoyìsi</p>
       <p class="mean">Excuse me, and also sorry</p>
       <p class="why">It opens every interaction here, apologises for any of them, and gets attention in a shop without raising your voice. Nothing else you learn in week one works as hard.</p>
     </div>
@@ -261,7 +261,7 @@
       <tr><td><a href="https://hanziwriter.org" target="_blank" rel="noopener">Hanzi Writer</a></td><td>Stroke-order animation and writing practice</td><td>MIT</td></tr>
       <tr><td><a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a>, from fonts by Arphic Technology</td><td>Character stroke-order and outline data</td><td>Arphic Public License</td></tr>
       <tr><td>Figtree and Noto Sans TC</td><td>Typography</td><td>SIL Open Font License 1.1</td></tr>
-      <tr><td><em>A Course in Contemporary Chinese</em>, NTNU Mandarin Training Center</td><td>The communicative, task-based approach the lessons follow</td><td>Approach only. No dialogue, word list, exercise or audio from it is used</td></tr>
+      <tr><td><em>A Course in Contemporary Chinese</em>, NTNU Mandarin Training Center</td><td>The lesson structure and task-based teaching approach the lessons follow</td><td>Structure and approach only. No dialogue, word list, name, exercise or audio from it is used</td></tr>
       <tr><td>Your device's speech voice</td><td>Lesson audio, spoken in your browser</td><td>Nothing downloaded or stored</td></tr>
       <tr><td>Ministry of Education and NAER</td><td>Grading levels referenced on the start page</td><td>Linked, not reproduced</td></tr>
     </tbody>
@@ -285,13 +285,14 @@
   <p>Free resources only. Nothing on this site is reproduced from paid material.</p>
 </div></footer>
 
-<dialog class="pad" id="writepad" aria-label="Writing practice">
+<dialog class="pad" id="writepad" aria-label="Stroke order and writing practice">
   <p class="pad-word"></p>
   <div class="pad-tabs"></div>
+  <div class="pad-steps" aria-label="Stroke order, one stroke per box"></div>
   <div id="padWriter"></div>
   <div class="labbtns">
     <button class="btn" id="padAnim">Show strokes</button>
-    <button class="btn ghost" id="padQuiz">Practise</button>
+    <button class="btn ghost" id="padQuiz">Trace it yourself</button>
     <button class="btn ghost" id="padClose">Close</button>
   </div>
 </dialog>

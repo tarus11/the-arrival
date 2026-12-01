@@ -1,7 +1,9 @@
 /* The Arrival — character index
-   Every word on the site in one searchable grid: the words from each lesson
-   (word cards plus extra lists) and the forty core characters in data.js.
-   Each card plays the word and opens the writing pad from lessons-app.js. */
+   Every word on the site in one searchable grid: the vocabulary of each
+   lesson part (L1.1 … L5.2, including each part's extra word list) and the
+   forty core characters in data.js. Each card shows traditional characters,
+   bopomofo, pinyin and English, plays the word, and opens the stroke-order
+   window from lessons-app.js. */
 (function () {
   "use strict";
 
@@ -12,7 +14,7 @@
   var L = window.litLessons;
   if (!grid || !search || !filter || !L) return;
 
-  var esc = L.esc;
+  var esc = L.esc, tone = L.tone;
   var SPEAKER = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
@@ -22,49 +24,56 @@
   function add(item, tag) {
     var e = byZh[item.zh];
     if (!e) {
-      e = byZh[item.zh] = { zh: item.zh, zy: item.zy, en: item.en, audio: item.audio, tags: [] };
+      e = byZh[item.zh] = { zh: item.zh, zy: item.zy, py: item.py || "", en: item.en, pos: item.pos, audio: item.audio, tags: [] };
       entries.push(e);
     }
     if (e.tags.indexOf(tag) < 0) e.tags.push(tag);
   }
   var lessons = L.lessons.filter(function (l) { return l.ready; });
   lessons.forEach(function (l) {
-    L.pool(l).forEach(function (w) { add(w, "L" + l.n); });
+    l.parts.forEach(function (p, i) {
+      L.pool(l, i).forEach(function (w) { add(w, "L" + l.n + "." + (i + 1)); });
+    });
   });
   (window.SITE_CHARACTERS || []).forEach(function (c) {
-    add({ zh: c[0], en: c[1], zy: c[2] || "" }, "Core");
+    add({ zh: c[0], en: c[1], zy: c[2] || "", py: c[3] || "" }, "Core");
   });
 
-  /* ---------- tone colour ---------- */
-  /* From the first syllable's tone mark: none is first tone, ˙ is neutral. */
-  function tone(zy) {
-    var first = String(zy || "").trim().split(/\s+/)[0] || "";
-    if (first.charAt(0) === "˙") return 0;
-    if (first.indexOf("ˊ") > -1) return 2;
-    if (first.indexOf("ˇ") > -1) return 3;
-    if (first.indexOf("ˋ") > -1) return 4;
-    return 1;
-  }
-
-  /* ---------- filter options ---------- */
+  /* ---------- filter options, grouped by lesson ---------- */
   filter.innerHTML = '<option value="">All words</option>' +
     lessons.map(function (l) {
-      return '<option value="L' + l.n + '">Lesson ' + l.n + " · " + esc(l.title) + "</option>";
+      return '<optgroup label="Lesson ' + l.n + " · " + esc(l.title) + '">' +
+        l.parts.map(function (p, i) {
+          var tag = "L" + l.n + "." + (i + 1);
+          return '<option value="' + tag + '">' + tag + " · " + esc(p.title) + "</option>";
+        }).join("") + "</optgroup>";
     }).join("") +
     '<option value="Core">Core characters</option>';
 
   /* ---------- search ---------- */
-  /* Matches characters, bopomofo (with or without spaces and tone marks) and
-     English, case-insensitively. */
+  /* Matches characters, bopomofo and pinyin (with or without tone marks and
+     spaces) and English, case-insensitively. */
   function plainZy(s) { return String(s).replace(/[\sˊˇˋ˙]/g, ""); }
+  function plainPy(s) {
+    return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ü/g, "u")
+      .replace(/[\s'’-]/g, "").toLowerCase();
+  }
   function matches(e, q) {
     if (!q) return true;
     var ql = q.toLowerCase();
     if (e.zh.indexOf(q) > -1) return true;
     if (e.en.toLowerCase().indexOf(ql) > -1) return true;
-    if (e.zy.replace(/\s/g, "").indexOf(q.replace(/\s/g, "")) > -1) return true;
-    var pq = plainZy(q);
-    return pq.length > 0 && /[ㄅ-ㄩ]/.test(pq) && plainZy(e.zy).indexOf(pq) > -1;
+    if (/[ㄅ-ㄩ]/.test(q)) {
+      if (e.zy.replace(/\s/g, "").indexOf(q.replace(/\s/g, "")) > -1) return true;
+      var pz = plainZy(q);
+      return pz.length > 0 && plainZy(e.zy).indexOf(pz) > -1;
+    }
+    if (/[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/i.test(q)) {
+      if (e.py.toLowerCase().replace(/\s/g, "").indexOf(ql.replace(/\s/g, "")) > -1) return true;
+      var pp = plainPy(q);
+      return pp.length > 0 && plainPy(e.py).indexOf(pp) > -1;
+    }
+    return false;
   }
 
   var shown = [];
@@ -76,14 +85,16 @@
     });
     count.textContent = shown.length === 1 ? "1 word" : shown.length + " words";
     if (!shown.length) {
-      grid.innerHTML = '<p class="cx-empty">No words match “' + esc(q) + "”. Try a meaning in English, a character, or bopomofo.</p>";
+      grid.innerHTML = '<p class="cx-empty">No words match “' + esc(q) + "”. Try a meaning in English, a character, bopomofo or pinyin.</p>";
       return;
     }
     grid.innerHTML = shown.map(function (e, i) {
+      var t = tone(e.zy);
       return '<article class="cx-card">' +
         '<div class="cx-top"><p class="cx-zh zh">' + esc(e.zh) + "</p>" +
-          '<span class="cx-tags">' + e.tags.map(function (t) { return '<span class="cx-tag">' + t + "</span>"; }).join("") + "</span></div>" +
-        '<p class="cx-zy zh t' + tone(e.zy) + '">' + esc(e.zy) + "</p>" +
+          '<span class="cx-tags">' + e.tags.map(function (g) { return '<span class="cx-tag">' + g + "</span>"; }).join("") + "</span></div>" +
+        '<p class="cx-zy zh t' + t + '">' + esc(e.zy) + "</p>" +
+        '<p class="cx-py t' + t + '">' + esc(e.py) + "</p>" +
         '<p class="cx-en">' + esc(e.en) + "</p>" +
         '<div class="cx-btns">' +
           '<button class="cx-btn icon" data-cx-play="' + i + '" aria-label="Listen to ' + esc(e.zh) + '">' + SPEAKER + "</button>" +

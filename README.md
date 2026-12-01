@@ -49,8 +49,9 @@ GitHub Student Developer Pack lifts that restriction.
 
 Text lives in `index.html`, one `<section class="panel">` per nav item.
 The Characters section is a searchable index of every word on the site: all
-lesson words plus the core characters in `assets/js/data.js` (`SITE_CHARACTERS`,
-an array of `[character, meaning, bopomofo]`). Adding a lesson word or a core
+lesson words, tagged by lesson part (L1.1, L1.2 …), plus the core characters in
+`assets/js/data.js` (`SITE_CHARACTERS`, an array of
+`[character, meaning, bopomofo, pinyin]`). Adding a lesson word or a core
 character adds it to the index automatically; stroke data is fetched per
 character at runtime.
 
@@ -59,28 +60,41 @@ Blog posts live in `assets/js/posts.js` as `SITE_POSTS`. Each post has a
 explains the body format. Posts are listed newest first, and each has its own
 link, `#blog/<slug>`. The Blog is the last item in the navigation.
 
-Lessons live in `assets/js/lessons.js` as `SITE_LESSONS`. Each lesson follows
-the communicative, task-based approach of *A Course in Contemporary Chinese*:
-can-do goals, a dialogue in a real Taiwan setting, word cards, grammar
-explained by function, a listening check, a real-world task and an "I can"
-self-check. Setting `ready: true` on a lesson makes it selectable.
+Lessons live in `assets/js/lessons.js` as `SITE_LESSONS`. They follow the
+structure of *A Course in Contemporary Chinese* (NTNU Mandarin Training
+Center), with original content:
 
-The Lessons section has a Practice tab with three sets over each lesson's
-words (its word cards plus its extra list): 1. Character recognition
-(character → meaning, meaning → character, character → bopomofo),
-2. Listening, and 3. Match all, in Practice mode (each word plays once, with
-feedback) or Test mode (each word plays twice, results at the end). Best
-scores are kept in the learner's browser.
+- learning objectives;
+- two parts per lesson (L1.1, L1.2), each with a dialogue (對話) in a real
+  Taiwan setting and its own numbered vocabulary list (生詞) giving
+  traditional characters, bopomofo, pinyin, part of speech and English;
+- names (專有名詞) listed separately, and an optional extra word list;
+- grammar (語法) presented as function, structures (statement, negative,
+  question) and usage;
+- a culture note, pair and real-world tasks, practice, and a self-check.
+
+The part-of-speech labels are defined in `SITE_POS` in the same file. Setting
+`ready: true` on a lesson makes it selectable.
+
+The Lessons section has a Practice tab with three sets over the words of each
+lesson part: 1. Character recognition (character → meaning, meaning →
+character, character → pinyin, character → bopomofo), 2. Listening, and
+3. Match all, in Practice mode (each word plays once, with feedback) or Test
+mode (each word plays twice, results at the end). Best scores are kept in the
+learner's browser.
+
+Every word's Strokes button opens a window showing the stroke order one
+stroke per box, an animation, and a tracing exercise.
 
 Audio uses the browser's built-in Mandarin voice (Taiwan voice preferred).
 To use a real recording for any item, add `audio: "assets/audio/…mp3"` to it;
 the site plays the file and falls back to the browser voice if it fails.
 Progress is kept in the learner's browser.
 
-All Chinese on the site is in traditional characters, with bopomofo
-(ㄅㄆㄇㄈ) as the only pronunciation guide and English for meaning, the way
-Taiwan teaches it. There is no simplified or pinyin version. Each lesson item
-carries `zh` (traditional characters), `zy` (bopomofo) and `en` (English).
+All Chinese on the site is in traditional characters, as used in Taiwan, with
+both bopomofo (ㄅㄆㄇㄈ) and Hanyu Pinyin as pronunciation guides, and English
+for meaning. There is no simplified version. Each lesson item carries `zh`
+(traditional characters), `zy` (bopomofo), `py` (pinyin) and `en` (English).
 
 ## Design notes
 

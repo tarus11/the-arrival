@@ -1,8 +1,8 @@
 /* The Arrival — practice
-   The Practice tab of the Lessons section. Three exercise sets over each
-   lesson's words:
+   The Practice tab of the Lessons section. Three exercise sets over the
+   words of each lesson part (L1.1, L1.2 … L5.2):
      1. Character recognition  (character → meaning, meaning → character,
-                                character → bopomofo)
+                                character → pinyin, character → bopomofo)
      2. Listening              (hear a word, pick its characters)
      3. Match all              (every word on the board; Practice plays each
                                 once with feedback, Test plays each twice and
@@ -31,7 +31,8 @@
     if (set === "recog") return [
       { id: "c2m", label: "Character → Meaning" },
       { id: "m2c", label: "Meaning → Character" },
-      { id: "c2r", label: "Character → Bopomofo" }
+      { id: "c2py", label: "Character → Pinyin" },
+      { id: "c2zy", label: "Character → Bopomofo" }
     ];
     if (set === "match") return [
       { id: "practice", label: "Practice" },
@@ -40,10 +41,22 @@
     return [];
   }
 
+  /* ---------- units: one per lesson part, keyed "lessonId:partIndex" ---------- */
+  var UNITS = [];
+  LESSONS.forEach(function (l) {
+    l.parts.forEach(function (p, i) {
+      UNITS.push({ key: l.id + ":" + i, l: l, i: i, p: p, tag: "L" + l.n + "." + (i + 1) });
+    });
+  });
+  function unitFor(k) {
+    return UNITS.filter(function (u) { return u.key === k; })[0] ||
+      UNITS.filter(function (u) { return u.l.id === k; })[0] || UNITS[0];
+  }
+
   /* ---------- state ---------- */
   var saved = store("practice") || {};
   var state = {
-    lesson: LESSONS.some(function (l) { return l.id === saved.lesson; }) ? saved.lesson : (LESSONS[0] && LESSONS[0].id),
+    lesson: unitFor(saved.lesson).key,
     set: SETS.some(function (s) { return s.id === saved.set; }) ? saved.set : "recog",
     mode: saved.mode || null
   };
@@ -55,7 +68,9 @@
   fixMode();
   function save() { store("practice", { lesson: state.lesson, set: state.set, mode: state.mode }); }
 
-  function lesson() { return LESSONS.filter(function (l) { return l.id === state.lesson; })[0]; }
+  function unit() { return unitFor(state.lesson); }
+  function lesson() { return unit().l; }
+  function pool() { var u = unit(); return L.pool(u.l, u.i); }
 
   /* A run: the words in play order, plus answers so far. */
   var run = null;
@@ -70,17 +85,17 @@
       (title ? ' title="' + esc(title) + '"' : "") + ">" + label + "</button>";
   }
   function renderControls() {
-    var l = lesson();
-    var n = L.pool(l).length;
+    var u = unit(), l = u.l;
+    var n = pool().length;
     var sub = {
       recog: n + " words. Four options, one correct.",
       listen: n + " words. Listen, then pick the characters. Four options, one correct.",
       match: n + " words on the board. Every word is used once."
     }[state.set];
-    document.getElementById("pSub").innerHTML = "Lesson " + l.n + " · " + esc(l.title) +
-      ' <span class="zh">' + esc(l.zhTitle) + "</span> · " + sub;
-    document.getElementById("pLessons").innerHTML = LESSONS.map(function (x) {
-      return chip("plesson", x.id, "L" + x.n, x.id === state.lesson, "solid", "Lesson " + x.n + ": " + x.title);
+    document.getElementById("pSub").innerHTML = "Lesson " + u.tag.slice(1) + " · " + esc(l.title) + " · " +
+      esc(u.p.title) + ' <span class="zh">' + esc(u.p.zhTitle) + "</span> · " + sub;
+    document.getElementById("pLessons").innerHTML = UNITS.map(function (x) {
+      return chip("plesson", x.key, x.tag, x.key === u.key, "solid", "Lesson " + x.l.n + ", part " + (x.i + 1) + ": " + x.p.title);
     }).join("");
     document.getElementById("pSets").innerHTML = SETS.map(function (s) {
       return chip("pset", s.id, s.label, s.id === state.set, "solid");
@@ -108,10 +123,10 @@
     clearTimer();
     L.stopAudio();
     renderControls();
-    var words = only || L.pool(lesson());
+    var words = only || pool();
     run = {
       words: shuffle(words),
-      all: L.pool(lesson()),
+      all: pool(),
       i: 0, score: 0, missed: [], log: [],
       partial: !!only,
       started: state.set !== "match",
@@ -122,9 +137,8 @@
   }
 
   function head(label, extra) {
-    var l = lesson();
     var pct = Math.round((run.i / run.words.length) * 100);
-    return '<div class="phead-row"><span>L' + l.n + " · " + label + (extra ? " · " + extra : "") + "</span>" +
+    return '<div class="phead-row"><span>' + unit().tag + " · " + label + (extra ? " · " + extra : "") + "</span>" +
       "<span>Word " + Math.min(run.i + 1, run.words.length) + " of " + run.words.length + "</span></div>" +
       '<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + run.words.length +
       '" aria-valuenow="' + run.i + '"><span style="width:' + pct + '%"></span></div>';
@@ -134,11 +148,12 @@
   function key(w, kind) {
     if (kind === "en") return w.en;
     if (kind === "zh") return w.zh;
+    if (kind === "py") return w.py;
     return w.zy;
   }
   function answerKind() {
     if (state.set === "listen") return "zh";
-    return { c2m: "en", m2c: "zh", c2r: "rd" }[state.mode];
+    return { c2m: "en", m2c: "zh", c2py: "py", c2zy: "zy" }[state.mode];
   }
   function newQuestion() {
     var w = run.words[run.i];
@@ -160,7 +175,7 @@
     var listen = state.set === "listen";
     var label = listen ? "Listening" : "Character recognition";
     var ask = listen ? "Listen, then pick the matching characters"
-      : { c2m: "Choose the meaning", m2c: "Choose the characters", c2r: "Choose the bopomofo" }[state.mode];
+      : { c2m: "Choose the meaning", m2c: "Choose the characters", c2py: "Choose the pinyin", c2zy: "Choose the bopomofo" }[state.mode];
 
     var prompt;
     if (listen) {
@@ -171,7 +186,7 @@
       prompt = '<p class="pbig zh">' + esc(w.zh) + "</p>";
     }
     /* Tools that would give the answer away stay locked until it is given. */
-    var soundGivesAway = !listen && state.mode === "c2r";
+    var soundGivesAway = !listen && (state.mode === "c2py" || state.mode === "c2zy");
     var writeGivesAway = listen || state.mode === "m2c";
     var tools = '<div class="ptools">' +
       (listen ? "" : '<button class="ptool" data-act="play"' + (soundGivesAway && !answered ? " disabled" : "") + ">" + SPEAKER + " Listen</button>") +
@@ -187,7 +202,8 @@
       }
       var text = kind === "en" ? esc(o.en)
         : kind === "zh" ? '<span class="zh popt-zh">' + esc(o.zh) + "</span>"
-        : '<span class="popt-rd">' + reading(o) + "</span>";
+        : kind === "py" ? '<span class="popt-rd">' + esc(o.py) + "</span>"
+        : '<span class="popt-rd zh">' + esc(o.zy) + "</span>";
       return '<button class="' + cls + '" data-opt="' + i + '"' + (answered ? " disabled" : "") + ">" +
         '<span class="pkey">' + (i + 1) + "</span>" + text + "</button>";
     }).join("") + "</div>";
@@ -214,7 +230,7 @@
     if (right) run.score++; else run.missed.push(q.w);
     run.log.push({ w: q.w, chosen: q.chosen, right: right });
     renderQuestion(false);
-    if (state.set === "recog" && state.mode !== "c2r") { L.stopAudio(); L.play(q.w); }
+    if (state.set === "recog") { L.stopAudio(); L.play(q.w); }
     if (right) timer = setTimeout(next, 1200);
   }
 
@@ -340,9 +356,8 @@
   function results() {
     clearTimer();
     token++;
-    var l = lesson();
     var n = run.words.length;
-    var bestKey = "best." + l.id + "." + state.set + (state.mode ? "." + state.mode : "");
+    var bestKey = "best." + unit().key + "." + state.set + (state.mode ? "." + state.mode : "");
     var best = store(bestKey);
     var isNewBest = false;
     if (!run.partial && (best === null || run.score > best)) { store(bestKey, run.score); isNewBest = best !== null; best = run.score; }
@@ -368,7 +383,7 @@
     } else list = "";
 
     card.innerHTML =
-      '<div class="phead-row"><span>L' + l.n + " · " + SETS.filter(function (s) { return s.id === state.set; })[0].short +
+      '<div class="phead-row"><span>' + unit().tag + " · " + SETS.filter(function (s) { return s.id === state.set; })[0].short +
         (state.mode ? " · " + esc(modesFor(state.set).filter(function (m) { return m.id === state.mode; })[0].label) : "") + "</span>" +
         "<span>Finished</span></div>" +
       '<div class="pbar"><span style="width:100%"></span></div>' +
@@ -439,7 +454,7 @@
 
   /* "Open practice" from inside a lesson */
   document.addEventListener("practiceopen", function (e) {
-    if (LESSONS.some(function (l) { return l.id === e.detail; })) state.lesson = e.detail;
+    state.lesson = unitFor(String(e.detail)).key;
     save();
     showView("practice", false);
     document.getElementById("lessons").scrollIntoView({ behavior: "smooth", block: "start" });

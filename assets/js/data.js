@@ -15,18 +15,18 @@ window.SITE_SECTIONS = [
 
 /* Forty high-frequency characters, drawn from the beginner end of the
    Ministry of Education's TBCL Level 1 grading. Traditional forms.
-   Each entry is [character, meaning, bopomofo]. They appear in the character
+   Each entry is [character, meaning, bopomofo, pinyin]. They appear in the character
    index as "Core", alongside every word from the lessons. 們 and 麼 are given
    the neutral tone they carry in 我們 and 什麼. */
 window.SITE_CHARACTERS = [
-  ["我","I, me","ㄨㄛˇ"],        ["你","you","ㄋㄧˇ"],           ["他","he, him","ㄊㄚ"],       ["們","plural marker","˙ㄇㄣ"],
-  ["好","good","ㄏㄠˇ"],         ["是","to be","ㄕˋ"],           ["不","not","ㄅㄨˋ"],          ["有","to have","ㄧㄡˇ"],
-  ["人","person","ㄖㄣˊ"],       ["這","this","ㄓㄜˋ"],          ["那","that","ㄋㄚˋ"],         ["個","measure word","ㄍㄜˋ"],
-  ["什","what (什麼)","ㄕㄣˊ"],   ["麼","what (什麼)","˙ㄇㄜ"],   ["請","please","ㄑㄧㄥˇ"],     ["問","to ask","ㄨㄣˋ"],
-  ["謝","to thank","ㄒㄧㄝˋ"],   ["對","correct","ㄉㄨㄟˋ"],     ["可","can, may","ㄎㄜˇ"],     ["以","with, by","ㄧˇ"],
-  ["要","to want","ㄧㄠˋ"],      ["吃","to eat","ㄔ"],           ["喝","to drink","ㄏㄜ"],      ["去","to go","ㄑㄩˋ"],
-  ["來","to come","ㄌㄞˊ"],      ["看","to look","ㄎㄢˋ"],       ["買","to buy","ㄇㄞˇ"],       ["多","many, much","ㄉㄨㄛ"],
-  ["少","few, little","ㄕㄠˇ"],  ["錢","money","ㄑㄧㄢˊ"],       ["水","water","ㄕㄨㄟˇ"],      ["飯","rice, a meal","ㄈㄢˋ"],
-  ["車","vehicle","ㄔㄜ"],       ["站","station","ㄓㄢˋ"],       ["大","big","ㄉㄚˋ"],          ["小","small","ㄒㄧㄠˇ"],
-  ["學","to study","ㄒㄩㄝˊ"],   ["家","home, family","ㄐㄧㄚ"], ["天","day, sky","ㄊㄧㄢ"],   ["時","time","ㄕˊ"]
+  ["我","I, me","ㄨㄛˇ","wǒ"],        ["你","you","ㄋㄧˇ","nǐ"],           ["他","he, him","ㄊㄚ","tā"],       ["們","plural marker","˙ㄇㄣ","men"],
+  ["好","good","ㄏㄠˇ","hǎo"],         ["是","to be","ㄕˋ","shì"],           ["不","not","ㄅㄨˋ","bù"],          ["有","to have","ㄧㄡˇ","yǒu"],
+  ["人","person","ㄖㄣˊ","rén"],       ["這","this","ㄓㄜˋ","zhè"],          ["那","that","ㄋㄚˋ","nà"],         ["個","measure word","ㄍㄜˋ","gè"],
+  ["什","what (什麼)","ㄕㄣˊ","shén"],   ["麼","what (什麼)","˙ㄇㄜ","me"],   ["請","please","ㄑㄧㄥˇ","qǐng"],     ["問","to ask","ㄨㄣˋ","wèn"],
+  ["謝","to thank","ㄒㄧㄝˋ","xiè"],   ["對","correct","ㄉㄨㄟˋ","duì"],     ["可","can, may","ㄎㄜˇ","kě"],     ["以","with, by","ㄧˇ","yǐ"],
+  ["要","to want","ㄧㄠˋ","yào"],      ["吃","to eat","ㄔ","chī"],           ["喝","to drink","ㄏㄜ","hē"],      ["去","to go","ㄑㄩˋ","qù"],
+  ["來","to come","ㄌㄞˊ","lái"],      ["看","to look","ㄎㄢˋ","kàn"],       ["買","to buy","ㄇㄞˇ","mǎi"],       ["多","many, much","ㄉㄨㄛ","duō"],
+  ["少","few, little","ㄕㄠˇ","shǎo"],  ["錢","money","ㄑㄧㄢˊ","qián"],       ["水","water","ㄕㄨㄟˇ","shuǐ"],      ["飯","rice, a meal","ㄈㄢˋ","fàn"],
+  ["車","vehicle","ㄔㄜ","chē"],       ["站","station","ㄓㄢˋ","zhàn"],       ["大","big","ㄉㄚˋ","dà"],          ["小","small","ㄒㄧㄠˇ","xiǎo"],
+  ["學","to study","ㄒㄩㄝˊ","xué"],   ["家","home, family","ㄐㄧㄚ","jiā"], ["天","day, sky","ㄊㄧㄢ","tiān"],   ["時","time","ㄕˊ","shí"]
 ];
