@@ -211,25 +211,28 @@ a{color:var(--jade-deep)}
 .cx-btn.icon{padding:8px 13px}
 .cx-btn:hover{border-color:var(--jade);background:var(--field)}
 
-/* culture: unspoken rules, a picture grid; each card opens a dialog */
-.rules{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:0 0 40px}
-@media(min-width:760px){.rules{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){.rules{grid-template-columns:repeat(4,1fr);gap:22px}}
-.rule{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.rule:hover{border-color:var(--jade);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+/* culture: unspoken rules. An icon grid (icon above title, as in the
+   author's icon-set sample); each card opens a dialog with the photo and brief.
+   Icons are black-and-accent line art on transparent PNG; dark mode inverts
+   them and rotates the hue back, so the strokes turn light and the red and
+   blue accents stay red and blue. */
+.rules{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:4px 0 40px}
+@media(min-width:760px){.rules{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1000px){.rules{grid-template-columns:repeat(4,1fr);gap:24px}}
+.rule{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:34px 16px 30px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.rule:hover{border-color:var(--jade);box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .rule:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
-.rule-ic{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--field);border-bottom:1px solid var(--rule)}
-.rule-ic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.rule-ic img.ic{object-fit:contain;padding:18%}
-.rule-t{font-weight:600;font-size:15.5px;line-height:1.35;padding:14px 14px 16px}
-.rule-note{background:var(--field);border:1px dashed var(--rule);border-radius:14px;padding:16px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.rule-note .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.rule-note p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.rule-icon{display:block;width:60px;height:60px;object-fit:contain}
+:root[data-theme="dark"] .rule-icon{filter:invert(1) hue-rotate(180deg)}
+.rule-t{font-weight:600;font-size:15.5px;line-height:1.35}
+.rule-note{background:var(--field);background:color-mix(in srgb,var(--field),var(--ink) 4%);border:1px solid var(--rule);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.rule-note .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.rule-note p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
 @media(max-width:759px){.rule-note{grid-column:1/-1}}
 .pad.rule-dlg{text-align:left;width:min(520px,calc(100vw - 32px))}
-.rule-dlg .rule-ic{margin:-22px -22px 16px;aspect-ratio:3/2;border-radius:16px 16px 0 0;overflow:hidden}
-.rule-dlg .rule-n{margin:0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--jade)}
-.rule-dlg h4{text-align:center;font-size:1.25rem;font-weight:700;margin:2px 0 16px}
+.rule-photo{display:block;margin:-22px -22px 18px;width:calc(100% + 44px);max-width:none;aspect-ratio:3/2;object-fit:cover;border-radius:16px 16px 0 0}
+.rule-dlg .rule-icon{width:72px;height:72px;margin:6px auto 14px}
+.rule-dlg h4{text-align:center;font-size:1.25rem;font-weight:700;margin:0 0 14px}
 .rule-dlg-body > p:last-child{margin:0 0 6px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
 .rule-dlg .labbtns{justify-content:center}
 .cx-empty{color:var(--muted);grid-column:1/-1}

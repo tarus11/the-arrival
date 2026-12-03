@@ -32,11 +32,12 @@ window.SITE_CHARACTERS = [
 ];
 
 /* Culture → Unspoken rules. The rules and their titles are the author's
-   (from "Taiwan Unspoken Rules — Icon Set"). One card per rule: a picture,
-   the title, and a brief shown when the card is opened.
-   Images: assets/images/rules/<slug>.jpg (or .webp, .png, .svg). Photos
-   fill the top of the card; `pos` sets which part stays in view when it is
-   cropped (CSS object-position). Without a file the picture area is blank.
+   (from "Taiwan Unspoken Rules — Icon Set"). One card per rule: an icon and
+   the title; opening a card shows the photo (if any) and the brief.
+   Files, in assets/images/rules/:
+     <slug>-icon.png   the line icon, cut from the icon-set PDF
+     <slug>.jpg        optional photo for the dialog; `pos` sets which part
+                       stays in view when it is cropped (CSS object-position)
    PLACEHOLDERS: the five current photos (mrt-no-eating, priority-seats,
    stand-right, chopsticks, trash) are stand-ins until the author's own
    photos replace them; replace the file, keep the name. */

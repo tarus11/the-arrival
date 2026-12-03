@@ -21,7 +21,7 @@ assets/js/data.js       section list and character set, edit content here
 assets/js/lessons.js    lesson content (dialogues, words, grammar), edit here
 assets/js/app.js        navigation and light/dark theme
 assets/js/characters.js  character index: search, filter, audio, strokes
-assets/js/culture.js    Culture → Unspoken rules picture grid and dialog (data: SITE_RULES in data.js)
+assets/js/culture.js    Culture → Unspoken rules icon grid and dialog (data: SITE_RULES in data.js)
 assets/js/lessons-app.js  lesson player: audio, writing pad, progress
 assets/js/practice.js   Practice tab: recognition, listening, match all
 assets/js/posts.js      blog posts, edit here
@@ -58,11 +58,12 @@ character at runtime.
 
 The Culture section is a grid of unspoken rules, `SITE_RULES` in
 `assets/js/data.js`: one entry per rule with a `slug`, `title` and `body`.
-Each card shows a picture and the title; opening it shows the brief. A rule's
-picture is `assets/images/rules/<slug>` as `.jpg`, `.webp`, `.png` or `.svg`.
-Photos fill the top of the card (an optional `pos` keeps the right part in
-view when cropped); `.png` and `.svg` are shown whole, as icons. Until the
-file exists the picture area is blank.
+Each card is the rule's line icon above its title, following the author's
+icon-set sample; opening a card shows the rule's photo and brief. Files live
+in `assets/images/rules/`: `<slug>-icon.png` is the icon (cut from the
+icon-set PDF; dark mode inverts it) and `<slug>.jpg` is the optional photo
+(an optional `pos` keeps the right part in view when cropped). A rule
+without a photo shows its icon in the dialog instead.
 
 Blog posts live in `assets/js/posts.js` as `SITE_POSTS`. Each post has a
 `slug`, `title`, `date`, `tags`, `summary` and `body`; the file's header

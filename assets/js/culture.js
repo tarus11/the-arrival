@@ -1,67 +1,50 @@
 /* Culture → Unspoken rules.
-   Renders window.SITE_RULES (data.js) as a grid of cards, each a picture
-   and a title. Opening a card shows its brief in a dialog.
-   Images: assets/images/rules/<slug>.jpg, .webp, .png or .svg, tried in
-   that order. Photos fill the frame; .png and .svg are treated as icons and
-   shown whole. A rule without a file shows a blank picture area. */
+   Renders window.SITE_RULES (data.js) as an icon grid: each card is the
+   rule's icon (assets/images/rules/<slug>-icon.png) above its title.
+   Opening a card shows a dialog with the rule's photo
+   (assets/images/rules/<slug>.jpg) if there is one, otherwise the icon,
+   followed by the title and brief. */
 (function () {
   "use strict";
   var host = document.getElementById("rules");
   var dlg = document.getElementById("ruleDlg");
   var RULES = window.SITE_RULES || [];
   if (!host) return;
-  var EXT = ["jpg", "webp", "png", "svg"];
+  var DIR = "assets/images/rules/";
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function iconTag(r) {
+    return '<img class="rule-icon" src="' + DIR + esc(r.slug) + '-icon.png" alt="" width="60" height="60">';
+  }
 
-  /* find each rule's picture once; the dialog reuses the result */
-  var picSrc = {};
-  function imgTag(r, src) {
-    return '<img src="' + esc(src) + '" alt="' + esc(r.alt || r.title) + '"' +
-      (/\.(png|svg)$/.test(src) ? ' class="ic"' : "") +
-      (r.pos ? ' style="object-position:' + esc(r.pos) + '"' : "") + ">";
-  }
-  function pic(r) {
-    return '<span class="rule-ic" data-ic="' + esc(r.slug) + '">' +
-      (picSrc[r.slug] ? imgTag(r, picSrc[r.slug]) : "") + "</span>";
-  }
-  function findPic(r) {
-    var i = 0;
-    (function next() {
-      if (i >= EXT.length) return;
-      var src = "assets/images/rules/" + r.slug + "." + EXT[i++];
-      var img = new Image();
-      img.onload = function () {
-        picSrc[r.slug] = src;
-        document.querySelectorAll('[data-ic="' + r.slug + '"]').forEach(function (el) {
-          el.innerHTML = imgTag(r, src);
-        });
-      };
-      img.onerror = next;
-      img.src = src;
-    })();
-  }
+  /* which rules have a photo; checked once, used by the dialog */
+  var hasPhoto = {};
+  RULES.forEach(function (r) {
+    var img = new Image();
+    img.onload = function () { hasPhoto[r.slug] = true; };
+    img.src = DIR + r.slug + ".jpg";
+  });
 
   host.innerHTML = RULES.map(function (r, i) {
     return '<button class="rule" data-rule="' + i + '" aria-haspopup="dialog">' +
-      pic(r) + '<span class="rule-t">' + esc(r.title) + "</span></button>";
+      iconTag(r) + '<span class="rule-t">' + esc(r.title) + "</span></button>";
   }).join("") +
     '<div class="rule-note"><p class="k">Bear in mind</p>' +
     "<p>These are one person's observations from one city, together with what they have learned from people there, over a limited period. They are not a description of Taiwan. Treat them as a starting point and expect to revise them.</p></div>";
-  RULES.forEach(findPic);
 
   function open(i) {
     var r = RULES[i];
     if (!dlg || typeof dlg.showModal !== "function") return;
+    var top = hasPhoto[r.slug]
+      ? '<img class="rule-photo" src="' + DIR + esc(r.slug) + '.jpg" alt="' + esc(r.alt || r.title) + '"' +
+          (r.pos ? ' style="object-position:' + esc(r.pos) + '"' : "") + ">"
+      : iconTag(r);
     dlg.querySelector(".rule-dlg-body").innerHTML =
-      pic(r) +
-      '<p class="rule-n">Rule ' + (i + 1) + " of " + RULES.length + "</p>" +
-      '<h4 id="ruleDlgTitle">' + esc(r.title) + "</h4>" +
-      "<p>" + esc(r.body) + "</p>";
+      top + '<h4 id="ruleDlgTitle">' + esc(r.title) + "</h4>" + "<p>" + esc(r.body) + "</p>";
     dlg.showModal();
   }
 
