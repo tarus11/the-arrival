@@ -38,6 +38,7 @@
   (window.SITE_CHARACTERS || []).forEach(function (c) {
     add({ zh: c[0], en: c[1], zy: c[2] || "", py: c[3] || "" }, "Core");
   });
+  (window.SITE_RULES || []).forEach(function (r) { add(r, "Culture"); });
 
   /* ---------- filter options, grouped by lesson ---------- */
   filter.innerHTML = '<option value="">All words</option>' +
@@ -48,7 +49,8 @@
           return '<option value="' + tag + '">' + tag + " · " + esc(p.title) + "</option>";
         }).join("") + "</optgroup>";
     }).join("") +
-    '<option value="Core">Core characters</option>';
+    '<option value="Core">Core characters</option>' +
+    '<option value="Culture">Culture · unspoken rules</option>';
 
   /* ---------- search ---------- */
   /* Matches characters, bopomofo and pinyin (with or without tone marks and
