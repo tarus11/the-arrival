@@ -35,19 +35,23 @@ window.SITE_CHARACTERS = [
    (from "Taiwan Unspoken Rules — Icon Set"). One card per rule, each built
    around one word with zh, zy, py and en; the words also appear in the
    character index under "Culture".
-   Images: put a photo at assets/images/rules/<slug>.jpg and it appears on
-   the card. Until the file exists the card shows no image. */
+   Images: assets/images/rules/<slug>.jpg (or .webp, .png, .svg). Photos
+   fill the top of the card; `pos` sets which part stays in view when it is
+   cropped (CSS object-position). Without a file the card shows the word.
+   PLACEHOLDERS: the five current photos (mrt-no-eating, priority-seats,
+   stand-right, chopsticks, trash) are stand-ins until the author's own
+   photos replace them; replace the file, keep the name. */
 window.SITE_RULES = [
   { slug: "shoes-off", title: "Shoes Off at the Door",
     zh: "拖鞋", zy: "ㄊㄨㄛ ㄒㄧㄝˊ", py: "tuōxié", en: "slippers",
     body: "Take your shoes off before you step into a home, and in some dorms and clinics too. A row of shoes by the door is your cue. You'll usually be given slippers, with a separate pair for the bathroom that stays in the bathroom." },
-  { slug: "mrt-no-eating", title: "Nothing in Your Mouth on the MRT",
+  { slug: "mrt-no-eating", pos: "50% 0%", title: "Nothing in Your Mouth on the MRT",
     zh: "禁止飲食", zy: "ㄐㄧㄣˋ ㄓˇ ㄧㄣˇ ㄕˊ", py: "jìnzhǐ yǐnshí", en: "no eating or drinking",
     body: "Once you pass the ticket gates, no food, no drinks, not even water or chewing gum. The yellow line on the station floor marks where the rule starts. It's enforced, and the fine is NT$1,500 to NT$7,500." },
   { slug: "priority-seats", title: "Don't Sit in the Dark Blue Seats",
     zh: "博愛座", zy: "ㄅㄛˊ ㄞˋ ㄗㄨㄛˋ", py: "bó'ài zuò", en: "priority seat",
     body: "The dark-blue seats on the MRT and buses are for older people, pregnant passengers, people with disabilities and parents with small children. Many people leave them empty even in a packed carriage. A young, healthy person sitting in one draws looks." },
-  { slug: "stand-right", title: "Stand Right, Walk Left",
+  { slug: "stand-right", pos: "100% 50%", title: "Stand Right, Walk Left",
     zh: "手扶梯", zy: "ㄕㄡˇ ㄈㄨˊ ㄊㄧ", py: "shǒufútī", en: "escalator",
     body: "In Taipei, people stand on the right of the escalator and leave the left clear for anyone in a hurry. Stopping on the left at rush hour is noticed. Taipei Metro officially asks everyone to stand still and hold the handrail, but the habit holds." },
   { slug: "no-tipping", title: "No Tipping",

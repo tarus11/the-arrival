@@ -217,6 +217,9 @@
 <!-- ============ CULTURE ============ -->
 <section class="panel" id="culture"><div class="wrap">
   <div class="phead"><p class="kicker">Month one</p><h2>Culture</h2><p class="sub">Things that are obvious to everyone here and to nobody arriving.</p></div>
+  <h3 class="rules-h" id="unspoken">Unspoken rules</h3>
+  <p class="rules-sub">Nobody will explain these, and few people will tell you when you break one. Getting one wrong is quickly forgiven in a newcomer, but people notice when you get them right. Tap a rule to read more.</p>
+  <div class="rules" id="rules"></div>
   <div class="body">
     <h3>Address and hierarchy</h3>
     <p>Titles carry weight. Instructors are 老師, not first names, and this holds even with young lecturers who seem informal in class. Seniority among students is real too, and 學長 and 學姊 are not empty labels.</p>
@@ -224,10 +227,6 @@
     <p>Silence after a question is not disengagement. Interrupting to disagree, which reads as participation in some systems, can read as discourtesy here. Watch for a few weeks before calibrating.</p>
     <h3>Eating together</h3>
     <p>Dishes are shared, not individual. Someone will usually pay for the whole table, and offering to split immediately can land awkwardly. Reciprocate next time instead.</p>
-    <h3 id="unspoken">Unspoken rules</h3>
-    <p>Nobody will explain these, and few people will tell you when you break one. Getting one wrong is quickly forgiven in a newcomer, but people notice when you get them right.</p>
-    <div class="rules" id="rules"></div>
-    <div class="note"><p>These are one person's observations from one city, together with what they have learned from people there, over a limited period. They are not a description of Taiwan. Treat them as a starting point and expect to revise them.</p></div>
   </div>
 </div></section>
 
@@ -281,6 +280,11 @@
   <p>The Arrival · Student project, Graduate Institute of Digital Learning and Education, NTUST · <span id="yr"></span></p>
   <p>Free resources only. Nothing on this site is reproduced from paid material.</p>
 </div></footer>
+
+<dialog class="pad rule-dlg" id="ruleDlg" aria-labelledby="ruleDlgTitle">
+  <div class="rule-dlg-body"></div>
+  <div class="labbtns"><button class="btn ghost" id="ruleDlgClose">Close</button></div>
+</dialog>
 
 <dialog class="pad" id="writepad" aria-label="Stroke order and writing practice">
   <p class="pad-word"></p>

@@ -21,7 +21,7 @@ assets/js/data.js       section list and character set, edit content here
 assets/js/lessons.js    lesson content (dialogues, words, grammar), edit here
 assets/js/app.js        navigation and light/dark theme
 assets/js/characters.js  character index: search, filter, audio, strokes
-assets/js/culture.js    Culture → Unspoken rules cards (data: SITE_RULES in data.js)
+assets/js/culture.js    Culture → Unspoken rules picture grid and dialog (data: SITE_RULES in data.js)
 assets/js/lessons-app.js  lesson player: audio, writing pad, progress
 assets/js/practice.js   Practice tab: recognition, listening, match all
 assets/js/posts.js      blog posts, edit here
@@ -57,10 +57,13 @@ character adds it to the index automatically; stroke data is fetched per
 character at runtime.
 
 The Culture section's Unspoken rules are `SITE_RULES` in `assets/js/data.js`:
-one card per rule with a `slug`, `title`, `body` and one word (`zh`, `zy`,
-`py`, `en`). The words appear in the character index under "Culture". A photo
-saved as `assets/images/rules/<slug>.jpg` shows at the top of its card; an
-optional `alt` field describes it.
+one entry per rule with a `slug`, `title`, `body` and one word (`zh`, `zy`,
+`py`, `en`). They show as an icon grid; each card opens a dialog with the
+brief, the word, audio and stroke order. The words appear in the character
+index under "Culture". A rule's picture is `assets/images/rules/<slug>` as
+`.jpg`, `.webp`, `.png` or `.svg`. Photos fill the top of the card (an optional
+`pos` keeps the right part in view when cropped); `.png` and `.svg` are shown
+whole, as icons. Until the file exists the card shows the rule's word.
 
 Blog posts live in `assets/js/posts.js` as `SITE_POSTS`. Each post has a
 `slug`, `title`, `date`, `tags`, `summary` and `body`; the file's header
