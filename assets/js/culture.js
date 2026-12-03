@@ -31,10 +31,9 @@
 
   host.innerHTML = RULES.map(function (r, i) {
     return '<button class="rule" data-rule="' + i + '" aria-haspopup="dialog">' +
-      iconTag(r) + '<span class="rule-t">' + esc(r.title) + "</span></button>";
-  }).join("") +
-    '<div class="rule-note"><p class="k">Bear in mind</p>' +
-    "<p>These are one person's observations from one city, together with what they have learned from people there, over a limited period. They are not a description of Taiwan. Treat them as a starting point and expect to revise them.</p></div>";
+      iconTag(r) + '<span class="rule-t">' + esc(r.title) + "</span>" +
+      '<span class="rule-more" aria-hidden="true">Read more <span class="rule-arr">→</span></span></button>';
+  }).join("");
 
   function open(i) {
     var r = RULES[i];
