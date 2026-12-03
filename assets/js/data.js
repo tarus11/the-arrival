@@ -32,7 +32,8 @@ window.SITE_CHARACTERS = [
 ];
 
 /* Culture → Unspoken rules. The rules and their titles are the author's
-   (from "Taiwan Unspoken Rules — Icon Set"). One card per rule: an icon and
+   (from "Taiwan Unspoken Rules — Icon Set", plus "Gifts Are Opened Later",
+   whose icon was drawn to match the set). One card per rule: an icon and
    the title; opening a card shows the photo (if any) and the brief.
    Files, in assets/images/rules/:
      <slug>-icon.png   the line icon, cut from the icon-set PDF
@@ -63,5 +64,7 @@ window.SITE_RULES = [
   { slug: "age-first", title: "Age Goes First",
     body: "Older people are greeted first, served first and start eating first. Offer them your seat, let them through doors before you, and toast them before anyone else. Seniority counts among students too: your 學長 and 學姊 (older students) expect a little deference." },
   { slug: "no-outright", title: "“No” Is Rarely Said Outright",
-    body: "“That's a bit inconvenient”, “let me think about it” or a pause that trails off usually means no. Take the hint and don't ask why. When you need to say no, soften it the same way instead of a flat 不要." }
+    body: "“That's a bit inconvenient”, “let me think about it” or a pause that trails off usually means no. Take the hint and don't ask why. When you need to say no, soften it the same way instead of a flat 不要." },
+  { slug: "gifts-later", title: "Gifts Are Opened Later",
+    body: "A gift is usually put aside and opened after the giver has gone, so don't expect yours to be unwrapped in front of you, and don't tear into one you're given. Someone may refuse a gift once or twice before accepting; offer again. Avoid clocks, because “giving a clock” sounds like seeing someone to their death, and avoid umbrellas and sets of four." }
 ];
