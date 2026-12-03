@@ -29,7 +29,11 @@ assets/js/blog.js      blog list and post pages
 .nojekyll               tells GitHub Pages to serve assets/ as-is
 ```
 
-No build step, no dependencies to install. Open `index.html` directly or serve
+No build step, no dependencies to install.
+
+`index.html` loads the stylesheet and scripts with a version string
+(`?v=20261203`). After changing any CSS or JS file, change that string on
+every link so visitors' browsers fetch the new files instead of a cached copy. Open `index.html` directly or serve
 the folder with any static server.
 
 ```bash
