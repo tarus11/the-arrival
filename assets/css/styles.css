@@ -163,6 +163,7 @@ a{color:var(--jade-deep)}
 .phead h2{font-size:clamp(1.85rem,5.2vw,2.6rem);font-weight:800;letter-spacing:-.025em}
 .phead .sub{color:var(--muted);margin:10px 0 0;font-size:1.06rem}
 .body{max-width:68ch}
+.body.center{margin-left:auto;margin-right:auto}
 .body h3{font-size:1.2rem;font-weight:700;margin:32px 0 9px}
 .body h3:first-child{margin-top:0}
 .body ul{padding-left:21px;margin:0 0 1em}
