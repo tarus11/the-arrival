@@ -56,14 +56,13 @@ lesson words, tagged by lesson part (L1.1, L1.2 …), plus the core characters i
 character adds it to the index automatically; stroke data is fetched per
 character at runtime.
 
-The Culture section's Unspoken rules are `SITE_RULES` in `assets/js/data.js`:
-one entry per rule with a `slug`, `title`, `body` and one word (`zh`, `zy`,
-`py`, `en`). They show as an icon grid; each card opens a dialog with the
-brief, the word, audio and stroke order. The words appear in the character
-index under "Culture". A rule's picture is `assets/images/rules/<slug>` as
-`.jpg`, `.webp`, `.png` or `.svg`. Photos fill the top of the card (an optional
-`pos` keeps the right part in view when cropped); `.png` and `.svg` are shown
-whole, as icons. Until the file exists the card shows the rule's word.
+The Culture section is a grid of unspoken rules, `SITE_RULES` in
+`assets/js/data.js`: one entry per rule with a `slug`, `title` and `body`.
+Each card shows a picture and the title; opening it shows the brief. A rule's
+picture is `assets/images/rules/<slug>` as `.jpg`, `.webp`, `.png` or `.svg`.
+Photos fill the top of the card (an optional `pos` keeps the right part in
+view when cropped); `.png` and `.svg` are shown whole, as icons. Until the
+file exists the picture area is blank.
 
 Blog posts live in `assets/js/posts.js` as `SITE_POSTS`. Each post has a
 `slug`, `title`, `date`, `tags`, `summary` and `body`; the file's header
